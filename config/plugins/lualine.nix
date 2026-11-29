@@ -69,11 +69,6 @@
             '';
             icon = "󰛢";
           }
-          (lib.nixvim.mkRaw ''
-            function()
-                return "{…}" .. require('codeium.virtual_text').status_string()
-            end
-          '')
         ];
         lualine_z = [
           "progress"
@@ -94,9 +89,5 @@
       pattern = "LspProgressStatusUpdated",
       callback = require("lualine").refresh,
     })
-
-    require('codeium.virtual_text').set_statusbar_refresh(function()
-      require('lualine').refresh()
-    end)
   '';
 }
